@@ -1,18 +1,16 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-const chars = "!<>-_/[]{}=+*^?#01";
+const chars = "!<>-_\\/[]{}=+*^?#01";
 
 export function TextDecode({ text, className }: { text: string; className?: string }) {
   const [out, setOut] = useState(text);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const run = useCallback(() => {
-    if (timer.current) clearInterval(timer.current);
+  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
-    const total = 24;
-    timer.current = setInterval(() => {
+    const total = 30;
+    const id = setInterval(() => {
       frame++;
       const reveal = Math.floor((frame / total) * text.length);
       setOut(
@@ -22,23 +20,16 @@ export function TextDecode({ text, className }: { text: string; className?: stri
           .join("")
       );
       if (frame >= total) {
-        clearInterval(timer.current!);
+        clearInterval(id);
         setOut(text);
       }
-    }, 35);
+    }, 40);
+    return () => clearInterval(id);
   }, [text]);
 
-  useEffect(() => {
-    run();
-    return () => {
-      if (timer.current) clearInterval(timer.current);
-    };
-  }, [run]);
-
   return (
-    <span className={`relative inline-block ${className ?? ""}`} onMouseEnter={run} aria-label={text}>
-      <span className="invisible">{text}</span>
-      <span className="absolute inset-0" aria-hidden>{out}</span>
+    <span className={className} aria-label={text}>
+      {out}
     </span>
   );
 }
