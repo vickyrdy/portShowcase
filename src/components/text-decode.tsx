@@ -1,16 +1,18 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 
-const chars = "!<>-_\\/[]{}=+*^?#01";
+const chars = "!<>-_/[]{}=+*^?#01";
 
 export function TextDecode({ text, className }: { text: string; className?: string }) {
   const [out, setOut] = useState(text);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  useEffect(() => {
+  const run = () => {
+    if (timer.current) clearInterval(timer.current);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
-    const total = 30;
-    const id = setInterval(() => {
+    const total = 20;
+    timer.current = setInterval(() => {
       frame++;
       const reveal = Math.floor((frame / total) * text.length);
       setOut(
@@ -20,15 +22,14 @@ export function TextDecode({ text, className }: { text: string; className?: stri
           .join("")
       );
       if (frame >= total) {
-        clearInterval(id);
+        clearInterval(timer.current!);
         setOut(text);
       }
     }, 40);
-    return () => clearInterval(id);
-  }, [text]);
+  };
 
   return (
-    <span className={className} aria-label={text}>
+    <span className={className} onMouseEnter={run} aria-label={text}>
       {out}
     </span>
   );
