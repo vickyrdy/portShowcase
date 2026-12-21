@@ -2,6 +2,9 @@ import { Counter } from "@/components/counter";
 import { ProjectSlot } from "@/components/project-slot";
 import { Reveal } from "@/components/reveal";
 import { projects } from "@/data/projects";
+import { TextDecode } from "@/components/text-decode";
+import { Magnetic } from "@/components/magnetic";
+import { Marquee } from "@/components/ui/marquee";
 
 const stats = [
   { to: 200, suffix: "+", label: "Defects found before release" },
@@ -26,22 +29,39 @@ const experience = [
 export default function Home() {
   return (
     <main>
-      <section className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6">
-        <Reveal>
-          <p className="font-mono text-sm text-emerald-400">Hi, I&apos;m</p>
-          <h1 className="mt-2 text-5xl font-bold tracking-tight sm:text-7xl">Venkat Vignesh</h1>
-          <p className="mt-4 text-2xl text-neutral-300">AI Evaluation & Software Testing</p>
-          <p className="mt-4 max-w-2xl text-neutral-400">
-            I test AI systems so they fail in the lab, not in production. 4+ years in QA and
-            automation, now building and evaluating RAG agents.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#projects" className="rounded-full bg-white px-6 py-3 font-medium text-black">View projects</a>
-            <a href="https://github.com/vickyrdy" className="rounded-full border border-neutral-700 px-6 py-3">GitHub</a>
-            <a href="https://www.linkedin.com/in/venkat-vignesh/" className="rounded-full border border-neutral-700 px-6 py-3">LinkedIn</a>
-          </div>
-        </Reveal>
-      </section>
+      <section className="relative mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6">
+  <div
+    aria-hidden
+    className="pointer-events-none absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
+    style={{
+      backgroundImage:
+        "linear-gradient(to right,#262626 1px,transparent 1px),linear-gradient(to bottom,#262626 1px,transparent 1px)",
+      backgroundSize: "48px 48px",
+    }}
+  />
+  <Reveal>
+    <p className="font-mono text-sm text-emerald-400">Hi, I&apos;m</p>
+    <h1 className="mt-2 text-5xl font-bold tracking-tight sm:text-8xl">
+      <TextDecode text="Venkat Vignesh" />
+    </h1>
+    <p className="mt-4 text-2xl text-neutral-300">AI Evaluation & Software Testing</p>
+    <p className="mt-4 max-w-2xl text-neutral-400">
+      I test AI systems so they fail in the lab, not in production. 4+ years in QA and
+      automation, now building and evaluating RAG agents.
+    </p>
+    <div className="mt-10 flex flex-wrap gap-4">
+      <Magnetic>
+        <a href="#projects" className="block rounded-full bg-white px-7 py-3 font-medium text-black">View projects</a>
+      </Magnetic>
+      <Magnetic>
+        <a href="https://github.com/vickyrdy" className="block rounded-full border border-neutral-700 px-7 py-3">GitHub</a>
+      </Magnetic>
+      <Magnetic>
+        <a href="https://www.linkedin.com/in/venkat-vignesh/" className="block rounded-full border border-neutral-700 px-7 py-3">LinkedIn</a>
+      </Magnetic>
+    </div>
+  </Reveal>
+</section>
 
       <section className="mx-auto max-w-5xl px-6 py-24">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
@@ -56,14 +76,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projects" className="mx-auto max-w-5xl px-6 py-24">
-        <Reveal><h2 className="text-3xl font-bold">Projects</h2></Reveal>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
-            <Reveal key={p.slot}><ProjectSlot p={p} /></Reveal>
+      <section className="mx-auto max-w-5xl px-6 py-24">
+  <Reveal><h2 className="text-3xl font-bold">Skills</h2></Reveal>
+  <div className="mt-10 space-y-6">
+    {Object.entries(skills).map(([group, items], i) => (
+      <div key={group}>
+        <h3 className="mb-3 font-mono text-sm text-emerald-400">{group}</h3>
+        <Marquee pauseOnHover reverse={i % 2 === 1} className="[--duration:30s]">
+          {items.map((s) => (
+            <span key={s} className="rounded-full border border-neutral-800 bg-neutral-900/50 px-4 py-2 text-sm">
+              {s}
+            </span>
           ))}
-        </div>
-      </section>
+        </Marquee>
+      </div>
+    ))}
+  </div>
+</section>
 
       <section className="mx-auto max-w-5xl px-6 py-24">
         <Reveal><h2 className="text-3xl font-bold">Skills</h2></Reveal>

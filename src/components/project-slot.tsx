@@ -1,9 +1,14 @@
 import type { Project } from "@/data/projects";
+import { BorderBeam } from "@/components/ui/border-beam";
 
 export function ProjectSlot({ p }: { p: Project }) {
   if (!p.title) {
     return (
-      <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/30 p-6 text-center">
+      <div className="relative flex min-h-72 flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/30 p-6 text-center">
+  <BorderBeam size={120} duration={10} />
+  <span className="font-mono text-sm text-neutral-500">SLOT {p.slot}</span>
+  <span className="mt-2 text-neutral-400">Project coming soon</span>
+
         <span className="font-mono text-sm text-neutral-500">SLOT {p.slot}</span>
         <span className="mt-2 text-neutral-400">Project coming soon</span>
       </div>
