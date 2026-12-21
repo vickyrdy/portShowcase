@@ -4,7 +4,7 @@ import { Reveal } from "@/components/reveal";
 import { projects } from "@/data/projects";
 import { TextDecode } from "@/components/text-decode";
 import { Magnetic } from "@/components/magnetic";
-import { Marquee } from "@/components/ui/marquee";
+
 
 const stats = [
   { to: 200, suffix: "+", label: "Defects found before release" },
@@ -76,23 +76,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-6 py-24">
-  <Reveal><h2 className="text-3xl font-bold">Skills</h2></Reveal>
-  <div className="mt-10 space-y-6">
-    {Object.entries(skills).map(([group, items], i) => (
-      <div key={group}>
-        <h3 className="mb-3 font-mono text-sm text-emerald-400">{group}</h3>
-        <Marquee pauseOnHover reverse={i % 2 === 1} className="[--duration:30s]">
-          {items.map((s) => (
-            <span key={s} className="rounded-full border border-neutral-800 bg-neutral-900/50 px-4 py-2 text-sm">
-              {s}
-            </span>
-          ))}
-        </Marquee>
-      </div>
-    ))}
-  </div>
-</section>
+  
 
       <section className="mx-auto max-w-5xl px-6 py-24">
         <Reveal><h2 className="text-3xl font-bold">Skills</h2></Reveal>
