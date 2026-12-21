@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const chars = "!<>-_/[]{}=+*^?#01";
 
@@ -7,11 +7,11 @@ export function TextDecode({ text, className }: { text: string; className?: stri
   const [out, setOut] = useState(text);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const run = () => {
+  const run = useCallback(() => {
     if (timer.current) clearInterval(timer.current);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
-    const total = 20;
+    const total = 24;
     timer.current = setInterval(() => {
       frame++;
       const reveal = Math.floor((frame / total) * text.length);
@@ -25,12 +25,20 @@ export function TextDecode({ text, className }: { text: string; className?: stri
         clearInterval(timer.current!);
         setOut(text);
       }
-    }, 40);
-  };
+    }, 35);
+  }, [text]);
+
+  useEffect(() => {
+    run();
+    return () => {
+      if (timer.current) clearInterval(timer.current);
+    };
+  }, [run]);
 
   return (
-    <span className={className} onMouseEnter={run} aria-label={text}>
-      {out}
+    <span className={`relative inline-block ${className ?? ""}`} onMouseEnter={run} aria-label={text}>
+      <span className="invisible">{text}</span>
+      <span className="absolute inset-0" aria-hidden>{out}</span>
     </span>
   );
 }
