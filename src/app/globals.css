@@ -146,3 +146,27 @@
     @apply font-mono;
   }
 }
+:root,
+.dark {
+  --background: #0A0A0A;
+  --foreground: #F4F4F5;
+  --card: #141416;
+  --card-foreground: #F4F4F5;
+  --popover: #141416;
+  --popover-foreground: #F4F4F5;
+  --primary: #10B981;
+  --primary-foreground: #0A0A0A;
+  --secondary: #141416;
+  --secondary-foreground: #F4F4F5;
+  --muted: #141416;
+  --muted-foreground: #a1a1aa;
+  --accent: #141416;
+  --accent-foreground: #F4F4F5;
+  --border: #1f1f23;
+  --input: #1f1f23;
+  --ring: #10B981;
+}
+
+html {
+  scroll-behavior: smooth;
+}

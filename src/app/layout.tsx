@@ -8,9 +8,14 @@ const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Venkat Vignesh | AI Evaluation & Software Testing",
-  description:
-    "QA engineer and AI evaluation specialist. RAG agents, test automation, and quality engineering.",
+  title: "Venkat Vignesh | AI Evaluation & QA Automation",
+  description: "I test AI systems so they fail in the lab, not in production. 4+ years in QA & automation, RAG evaluation and Unity.",
+  openGraph: {
+    title: "Venkat Vignesh | AI Evaluation & QA Automation",
+    description: "I test AI systems so they fail in the lab, not in production.",
+    type: "website",
+    images: ["/venkat.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
